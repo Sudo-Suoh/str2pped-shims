@@ -4,6 +4,7 @@ nano shims but they exist again
 # Build Instructions
 
 You can use the below command to download an raw shim and turn it into a nano shim
+
 ``sudo bash builder.sh [board name]``
 
 ``sudo bash builder.sh /path/to/raw/shim.bin offline``
