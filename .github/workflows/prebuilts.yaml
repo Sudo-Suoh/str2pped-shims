@@ -19,7 +19,7 @@ jobs:
         run: |
           set -x
           sudo apt install pv -y
-          sudo bash builder.sh ${{ matrix.board }}
+          sudo bash build.sh ${{ matrix.board }}
 
       - name: upload
         uses: softprops/action-gh-release@v2
