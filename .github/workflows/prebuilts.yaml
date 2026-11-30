@@ -18,7 +18,7 @@ jobs:
       - name: na2noshims
         run: |
           set -x
-          sudo apt install pv -y
+          sudo apt install pv cgpt -y
           sudo bash build.sh ${{ matrix.board }}
 
       - name: upload
