@@ -15,7 +15,7 @@ jobs:
       - name: Download repo
         uses: actions/checkout@v4
       
-      - name: build na2noshims
+      - name: na2noshims
         run: |
           set -x
           sudo apt install pv -y
@@ -24,7 +24,7 @@ jobs:
       - name: upload
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: nano shims are back
+          tag_name: test
           files: ${{ matrix.board }}.bin
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
