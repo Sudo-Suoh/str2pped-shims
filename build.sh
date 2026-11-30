@@ -38,17 +38,20 @@ enable_rw_mount() {
 		dd of="$rootfs" seek=$((offset + ro_compat_offset)) \
 			conv=notrunc count=1 bs=1 2>/dev/null
 }
+get_final_sector() {
+	"sfdisk" -l -o end "$1" 2>/dev/null | grep "^\s*[0-9]" | awk '{print $1}' | sort -nr | head -n 1
+}
 truncate_image() {
 	local buffer=35
-	local sector_size=$("$SFDISK" -l "$1" | grep "Sector size" | awk '{print $4}')
+	local sector_size=$(sfdisk -l "$1" | grep "Sector size" | awk '{print $4}')
 	local final_sector=$(get_final_sector "$1")
 	local end_bytes=$(((final_sector + buffer) * sector_size))
 
-	log "Truncating image to $(format_bytes "$end_bytes")"
+    echo "Truncating image to $(format_bytes "$end_bytes")"
 	truncate -s "$end_bytes" "$1"
 
 	# recreate backup gpt table/header
-	suppress sgdisk -e "$1" 2>&1 | sed 's/\a//g'
+	sgdisk -e "$1" 2>&1 | sed 's/\a//g'
 }
 get_sector_size() {
 	"sfdisk" -l "$1" 2>/dev/null | grep -m 1 "^Sector size" | awk '{print $4}'
