@@ -1,4 +1,7 @@
 #!/bin/bash
+format_bytes() {
+	numfmt --to=iec-i --suffix=B "$@"
+}
 usage() {
 	echo "download shim mode: sudo bash builder.sh [board name]"
 	echo "local shim mode: sudo bash builder.sh /path/to/shim/shim.bin offline"
